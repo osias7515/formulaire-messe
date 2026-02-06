@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nouveau Membre ICC</title>
+    <style>
+      body {
+        font-family: "Trebuchet MS", Arial, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 10px;
+        background-color: #f4f4f4;
+      }
+      .container {
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .header {
+        text-align: center;
+        border-bottom: 3px solid #2563eb;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+      }
+      .header h1 {
+        color: #2563eb;
+        margin: 0;
+        font-size: 24px;
+        word-wrap: break-word;
+      }
+      .header p {
+        margin: 5px 0 0 0;
+        font-size: 14px;
+        color: #666;
+      }
+      .section {
+        margin-bottom: 20px;
+        padding: 15px;
+        border-left: 4px solid #2563eb;
+        background-color: #f8fafc;
+        border-radius: 0 8px 8px 0;
+      }
+      .section-title {
+        font-size: 16px;
+        font-weight: bold;
+        color: #2563eb;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .field {
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .field-label {
+        font-weight: 600;
+        color: #475569;
+        flex: 1;
+        min-width: 120px;
+      }
+      .field-value {
+        color: #1e293b;
+        text-align: right;
+        flex: 1;
+        min-width: 120px;
+        word-wrap: break-word;
+      }
+      .footer {
+        margin-top: 25px;
+        padding-top: 15px;
+        border-top: 2px solid #e2e8f0;
+        text-align: center;
+        color: #64748b;
+        font-size: 12px;
+      }
+      .footer p {
+        margin: 5px 0;
+      }
+      .emoji {
+        font-size: 18px;
+      }
+      .highlight {
+        background-color: #fef3c7;
+        padding: 2px 4px;
+        border-radius: 4px;
+      }
+
+      /* Responsive pour mobile */
+      @media (max-width: 480px) {
+        body {
+          padding: 5px;
+        }
+        .container {
+          padding: 15px;
+          border-radius: 8px;
+        }
+        .header h1 {
+          font-size: 20px;
+        }
+        .section {
+          padding: 12px;
+          margin-bottom: 15px;
+        }
+        .section-title {
+          font-size: 14px;
+          gap: 6px;
+        }
+        .field {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
+        }
+        .field-label {
+          min-width: auto;
+          font-size: 13px;
+        }
+        .field-value {
+          min-width: auto;
+          text-align: left;
+          font-size: 13px;
+        }
+        .emoji {
+          font-size: 16px;
+        }
+        .footer {
+          font-size: 11px;
+        }
+      }
+
+      /* Responsive pour tablettes */
+      @media (min-width: 481px) and (max-width: 768px) {
+        .container {
+          padding: 18px;
+        }
+        .header h1 {
+          font-size: 22px;
+        }
+        .section-title {
+          font-size: 15px;
+        }
+        .field-label,
+        .field-value {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <h1>🆕 NOUVEAU {{formulaire_type}}</h1>
+        <p>Formulaire d'inscription soumis avec succès</p>
+      </div>
+
+      <!-- Informations Personnelles -->
+      <div class="section">
+        <div class="section-title">
+          <span class="emoji">📋</span>
+          INFORMATIONS PERSONNELLES
+        </div>
+        <div class="field">
+          <span class="field-label">Nom:</span>
+          <span class="field-value">{{from_name}}</span>
+        </div>
+        <div class="field">
+          <span class="field-label">Sexe:</span>
+          <span class="field-value">{{sexe}}</span>
+        </div>
+        <div class="field">
+          <span class="field-label">Date de naissance:</span>
+          <span class="field-value">{{date_naissance}}</span>
+        </div>
+        <div class="field">
+          <span class="field-label">Profession:</span>
+          <span class="field-value">{{profession}}</span>
+        </div>
+      </div>
+
+      <!-- Situation Familiale -->
+      <div class="section">
+        <div class="section-title">
+          <span class="emoji">👪</span>
+          SITUATION FAMILIALE
+        </div>
+        <div class="field">
+          <span class="field-label">Statut matrimonial:</span>
+          <span class="field-value">{{statut_matrimonial}}</span>
+        </div>
+        <div class="field">
+          <span class="field-label">Nombre d'enfants:</span>
+          <span class="field-value">{{nombre_enfants}}</span>
+        </div>
+      </div>
+
+      <!-- Informations Ecclésiastiques -->
+      <div class="section">
+        <div class="section-title">
+          <span class="emoji">🏢</span>
+          INFORMATIONS ECCLÉSIASTIQUES
+        </div>
+        <div class="field">
+          <span class="field-label">Église/Département d'origine:</span>
+          <span class="field-value">{{eglise_origine}}</span>
+        </div>
+        <div class="field">
+          <span class="field-label">Dernière formation reçue:</span>
+          <span class="field-value highlight">{{derniere_formation}}</span>
+        </div>
+        <div class="field">
+          <span class="field-label">Date d'arrivée à ICC:</span>
+          <span class="field-value">{{date_arrivee_icc}}</span>
+        </div>
+        <div class="field">
+          <span class="field-label">Date d'entrée dans le département:</span>
+          <span class="field-value">{{date_entree_departement}}</span>
+        </div>
+      </div>
+
+      <!-- Coordonnées -->
+      <div class="section">
+        <div class="section-title">
+          <span class="emoji">📞</span>
+          COORDONNÉES
+        </div>
+        <div class="field">
+          <span class="field-label">Email:</span>
+          <span class="field-value">{{reply_to}}</span>
+        </div>
+        <div class="field">
+          <span class="field-label">Téléphone:</span>
+          <span class="field-value">{{telephone}}</span>
+        </div>
+      </div>
+
+      <!-- Commentaire -->
+      {{#commentaire}}
+      <div class="section">
+        <div class="section-title">
+          <span class="emoji">💭</span>
+          COMMENTAIRE
+        </div>
+        <div
+          style="
+            padding: 15px;
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            font-style: italic;
+          "
+        >
+          {{commentaire}}
+        </div>
+      </div>
+      {{/commentaire}}
+
+      <!-- Footer -->
+      <div class="footer">
+        <p><strong>Formulaire soumis le:</strong> {{date}}</p>
+        <p>
+          Cet email a été généré automatiquement par le système de formulaire
+          ICC
+        </p>
+        <p>Pour répondre à ce membre, utilisez l'adresse email ci-dessus</p>
+      </div>
+    </div>
+  </body>
+</html>
